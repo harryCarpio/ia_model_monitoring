@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+  ia-model-monitoring:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ia-model-monitoring
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true
+    networks:
+      - monitoring-network
+
+networks:
+  monitoring-network:
+    driver: bridge
